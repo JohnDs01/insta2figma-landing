@@ -1,31 +1,42 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { brandPosts } from "@/data/site";
 import type { DemoScene } from "@/data/demo";
 
-const confetti = [
-  { x: "12%", y: "28%", c: "#3b82f6", r: 18 },
-  { x: "78%", y: "22%", c: "#ef4428", r: -12 },
-  { x: "84%", y: "46%", c: "#22c55e", r: 24 },
-  { x: "18%", y: "62%", c: "#f472b6", r: -20 },
-  { x: "70%", y: "70%", c: "#fbbf24", r: 16 },
-  { x: "46%", y: "18%", c: "#a855f7", r: -8 },
-  { x: "30%", y: "74%", c: "#ef4428", r: 30 },
-  { x: "88%", y: "64%", c: "#3b82f6", r: -16 },
-];
+const TILE = 62;
+const GAP = 5;
+const COLS = 3;
+const CELLS = 9;
+const gridW = COLS * TILE + (COLS - 1) * GAP;
+const gridH = 3 * TILE + 2 * GAP;
 
-function cellOffset(index: number) {
-  const col = index % 3;
-  const row = Math.floor(index / 3);
-  return { x: (col - 1) * 74, y: (row - 1) * 74 - 10 };
+const slides = [0, 1, 2, 3, 4].map((index) => brandPosts[index]);
+
+function cellPosition(index: number) {
+  const col = index % COLS;
+  const row = Math.floor(index / COLS);
+  return { x: col * (TILE + GAP), y: row * (TILE + GAP), col, row };
+}
+
+function flightFrom(index: number) {
+  const { x, y, col } = cellPosition(index);
+  return {
+    x: x + (col - 1) * 14,
+    y: y - 52,
+    rotate: (col - 1) * 5,
+    scale: 0.92,
+    opacity: 1,
+  };
 }
 
 export function FigmaStage({ scene }: { scene: DemoScene }) {
+  const reduced = useReducedMotion();
+  const [enterFlight] = useState(() => scene === "fly" && !reduced);
   const showCarousel = scene === "carousel";
-  const showSelection = scene === "selected" || scene === "carousel";
-  const showConfetti = scene === "landed";
+  const showSelection = scene === "selected";
   const dim = scene === "favorites";
 
   return (
@@ -70,109 +81,99 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
           ) : null}
         </aside>
 
-        <div className="relative min-w-0 rounded-xl bg-[#e7e7ea]">
+        <div className="relative flex h-full min-w-0 flex-col rounded-xl bg-[#e7e7ea]">
           <p className="px-3 pt-2 text-[10px] text-[#6b6b6b]">@mainnet.design · Feed</p>
-          <div className="relative mx-auto mt-3 h-[250px] w-[230px]">
-            {scene === "fly"
-              ? brandPosts.map((src, index) => {
-                  const target = cellOffset(index);
-                  return (
-                    <motion.div
-                      key={src}
-                      className="absolute top-1/2 left-1/2 size-[68px] overflow-hidden rounded-lg shadow-lg"
-                      initial={{ x: target.x * 1.8, y: target.y * 1.6, rotate: index % 2 ? 28 : -24, scale: 0.7 }}
-                      animate={{ x: target.x, y: target.y, rotate: index % 2 ? 8 : -6, scale: 1 }}
-                      transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1], delay: index * 0.04 }}
-                    >
-                      <Image src={src} alt="" fill sizes="68px" className="object-cover" />
-                    </motion.div>
-                  );
-                })
-              : null}
-
-            {scene !== "fly" ? (
-              <div
-                className={`absolute top-2 left-1/2 grid -translate-x-1/2 grid-cols-3 gap-1 ${
-                  showCarousel ? "w-[150px]" : "w-[220px]"
-                } ${showSelection && !showCarousel ? "ring-2 ring-[#0d99ff] ring-offset-2" : ""}`}
-              >
-                {Array.from({ length: 9 }, (_, index) => {
-                  const src = brandPosts[index];
-                  return src ? (
-                    <div key={src} className="relative aspect-square overflow-hidden rounded-[3px]">
-                      <Image src={src} alt="" fill sizes="72px" className="object-cover" />
-                    </div>
-                  ) : (
-                    <div key={index} className="aspect-square rounded-[3px] bg-[#f4f4f5]" />
-                  );
-                })}
-              </div>
-            ) : null}
-
-            {showCarousel ? (
-              <div className="absolute right-0 bottom-2 left-0">
-                <div className="mx-auto flex w-max gap-1 ring-2 ring-[#0d99ff] ring-offset-2">
-                  {[0, 18, 36, 54, 72].map((position) => (
-                    <div key={position} className="relative h-14 w-[52px] overflow-hidden bg-white">
-                      <Image
-                        src={brandPosts[0]}
-                        alt=""
-                        fill
-                        sizes="52px"
-                        className="object-cover"
-                        style={{ objectPosition: `${position}% center` }}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <p className="mx-auto mt-1 w-max rounded bg-[#0d99ff] px-1.5 py-0.5 text-[9px] text-white">
-                  336 × 80
-                </p>
-              </div>
+          <div className="relative mx-auto mt-8" style={{ width: gridW, height: gridH }}>
+            {Array.from({ length: CELLS }, (_, index) => {
+              const src = brandPosts[index];
+              const rest = cellPosition(index);
+              const from = src
+                ? flightFrom(index)
+                : { x: rest.x, y: rest.y, rotate: 0, scale: 1, opacity: 1 };
+              const stagger = rest.row * 0.07 + rest.col * 0.035;
+              return (
+                <motion.div
+                  key={src ?? `empty-${index}`}
+                  className="absolute top-0 left-0 overflow-hidden rounded-[3px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.16)]"
+                  style={{ width: TILE, height: TILE }}
+                  initial={enterFlight ? from : false}
+                  animate={{ x: rest.x, y: rest.y, rotate: 0, scale: 1, opacity: 1 }}
+                  transition={
+                    enterFlight
+                      ? {
+                          duration: 0.72,
+                          delay: stagger,
+                          ease: [0.16, 1, 0.3, 1],
+                        }
+                      : { duration: 0 }
+                  }
+                >
+                  {src ? (
+                    <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+                  ) : null}
+                </motion.div>
+              );
+            })}
+            {showSelection ? (
+              <motion.div
+                className="pointer-events-none absolute rounded-[5px] ring-2 ring-[#0d99ff] ring-offset-2"
+                style={{ inset: -2 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: reduced ? 0 : 0.35 }}
+              />
             ) : null}
           </div>
 
-          {scene === "selected" ? (
-            <>
-              <span className="absolute top-[46%] left-[58%] rounded-full bg-[#ff4fa3] px-2 py-0.5 text-[10px] text-white">
-                Bia wow, real images!
-              </span>
-              <span className="absolute top-[62%] left-[34%] rounded-full bg-[#1f9d55] px-2 py-0.5 text-[10px] text-white">
-                Leo ship it!
-              </span>
-              <span className="absolute top-[70%] left-[46%] rounded bg-[#0d99ff] px-1.5 py-0.5 text-[9px] text-white">
-                308 × 308
-              </span>
-            </>
-          ) : null}
           {showCarousel ? (
-            <>
-              <span className="absolute top-[58%] left-[28%] rounded-full bg-[#1f9d55] px-2 py-0.5 text-[10px] text-white">
-                Leo swipe-ready
-              </span>
-              <span className="absolute right-2 bottom-16 rounded-full bg-[#ff4fa3] px-2 py-0.5 text-[10px] text-white">
-                Bia carousels too!?
-              </span>
-            </>
-          ) : null}
-          {scene === "landed" || scene === "selected" ? (
-            <span className="pointer-events-none absolute top-[18%] left-[8%] text-[11px] text-[#ff4fa3]">
-              Bia
-            </span>
-          ) : null}
-          {scene === "landed" || scene === "selected" || showCarousel ? (
-            <span className="pointer-events-none absolute bottom-16 left-[22%] text-[11px] text-[#1f9d55]">
-              Leo
-            </span>
+            <motion.div
+              className="mx-auto mt-3 w-max"
+              initial={reduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduced ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="flex gap-1 rounded-[3px] ring-2 ring-[#0d99ff] ring-offset-2">
+                {slides.map((src) => (
+                  <div key={src} className="relative h-14 w-[52px] overflow-hidden bg-white">
+                    <Image src={src} alt="" fill sizes="52px" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+              <p className="mx-auto mt-1 w-max rounded bg-[#0d99ff] px-1.5 py-0.5 text-[9px] text-white">
+                336 × 80
+              </p>
+            </motion.div>
           ) : null}
 
           {scene === "selected" ? (
-            <p className="absolute bottom-12 left-1/2 flex w-max -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#1c1c1c] px-3 py-1.5 text-[10px] text-white">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 px-2">
+              <span className="rounded-full bg-[#ff4fa3] px-2 py-0.5 text-[10px] text-white">
+                Bia wow, real images!
+              </span>
+              <span className="rounded-full bg-[#1f9d55] px-2 py-0.5 text-[10px] text-white">
+                Leo ship it!
+              </span>
+              <span className="rounded bg-[#0d99ff] px-1.5 py-0.5 text-[9px] text-white">308 × 308</span>
+            </div>
+          ) : null}
+          {showCarousel ? (
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 px-2">
+              <span className="rounded-full bg-[#1f9d55] px-2 py-0.5 text-[10px] text-white">
+                Leo swipe-ready
+              </span>
+              <span className="rounded-full bg-[#ff4fa3] px-2 py-0.5 text-[10px] text-white">
+                Bia carousels too!?
+              </span>
+            </div>
+          ) : null}
+
+          {scene === "selected" ? (
+            <p className="mx-auto mt-2 flex w-max items-center gap-1.5 rounded-full bg-[#1c1c1c] px-3 py-1.5 text-[10px] text-white">
               <span className="size-1.5 rounded-full bg-[#3ddc84]" />8 posts imported from @mainnet.design
             </p>
           ) : null}
           {showCarousel ? (
-            <p className="absolute bottom-3 left-1/2 flex w-max -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#1c1c1c] px-3 py-1.5 text-[10px] text-white">
+            <p className="mx-auto mt-2 flex w-max items-center gap-1.5 rounded-full bg-[#1c1c1c] px-3 py-1.5 text-[10px] text-white">
               <span className="size-1.5 rounded-full bg-[#3ddc84]" />
               Carousel imported · 5 slides as frames
             </p>
@@ -217,18 +218,6 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
         </aside>
       </div>
 
-      {showConfetti
-        ? confetti.map((piece) => (
-            <motion.span
-              key={`${piece.x}${piece.y}`}
-              className="absolute size-2 rounded-[2px]"
-              style={{ left: piece.x, top: piece.y, background: piece.c }}
-              initial={{ opacity: 0, y: -12, rotate: 0 }}
-              animate={{ opacity: 1, y: 0, rotate: piece.r }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            />
-          ))
-        : null}
     </div>
   );
 }

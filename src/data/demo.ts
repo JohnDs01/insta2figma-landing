@@ -212,7 +212,7 @@ export const demoFrames: DemoFrame[] = [
     ...base,
     id: 14,
     step: 3,
-    duration: 1500,
+    duration: 1900,
     scene: "fly",
     typed: "@mainnet.design",
     showAvatar: true,

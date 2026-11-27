@@ -201,9 +201,9 @@ export const testimonials = [
   {
     quote:
       "Ignore Reels is the setting I did not know I needed. Clean photo grids every time.",
-    name: "@turzinxdx",
+    name: "Turzin",
     role: "Brand designer",
-    photo: "",
+    photo: "/avatars/djturzin.webp",
   },
   {
     quote:

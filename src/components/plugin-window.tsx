@@ -95,9 +95,13 @@ export function PluginWindow({
             </div>
             {showAvatar ? (
               <div className="flex items-center gap-1.5">
-                <span className="grid size-7 place-items-center rounded-full bg-[#1a1a1a]">
-                  <Mark src="/icons/mainnet.svg" className="invert" />
-                </span>
+                <Image
+                  src="/brand/mainnet-profile.png"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="size-7 rounded-full"
+                />
                 <span className="text-[11px]">@mainnet.design</span>
               </div>
             ) : (
@@ -143,9 +147,13 @@ export function PluginWindow({
                       rowHot ? "bg-[#f2f2f2]" : ""
                     }`}
                   >
-                    <span className="grid size-6 place-items-center rounded-full bg-[#1a1a1a]">
-                      <Mark src="/icons/mainnet.svg" size={10} className="invert" />
-                    </span>
+                    <Image
+                      src="/brand/mainnet-profile.png"
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="size-6 rounded-full"
+                    />
                     <span className="truncate text-[11px]">@mainnet.design</span>
                     <span className="ml-auto text-[10px] text-[#9b9b9b]">▾</span>
                     <span className={rowHot ? "text-[#ef4428]" : "text-[#1a1a1a]"} aria-hidden>
@@ -223,10 +231,16 @@ export function PluginWindow({
                 <Mark src="/icons/linkedin.svg" size={11} />
                 <Mark src="/icons/x.svg" size={11} />
               </p>
-              <p className="flex items-center gap-1">
+              <p className="flex items-center gap-1.5">
                 Powered by
-                <Mark src="/icons/mainnet.svg" />
-                <span className="font-semibold">Mainnet</span>
+                <Image
+                  src="/brand/mainnet.png"
+                  alt="Mainnet"
+                  width={372}
+                  height={103}
+                  className="h-3.5 w-auto"
+                  style={{ width: "auto", height: "0.875rem" }}
+                />
               </p>
             </div>
             <p className="mt-1 text-center text-[7px] leading-[1.35] text-[#3a3a3a]">
