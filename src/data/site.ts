@@ -228,7 +228,9 @@ export const testimonials = [
 ] as const;
 
 export function shouldShowTestimonials() {
-  const hasPlaceholders = testimonials.some((item) => item.name === "Name Surname");
+  const hasPlaceholders = (testimonials as readonly { name: string }[]).some(
+    (item) => item.name === "Name Surname",
+  );
   if (!hasPlaceholders) return true;
   if (process.env.NEXT_PUBLIC_PUBLISH_TESTIMONIALS === "true") return true;
   if (process.env.VERCEL_ENV === "preview") return true;
