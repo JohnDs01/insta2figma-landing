@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { shouldShowTestimonials, testimonials } from "@/data/site";
 
 export function Testimonials() {
@@ -31,7 +32,17 @@ export function Testimonials() {
                   </p>
                   <blockquote className="mt-4 text-[16px] leading-relaxed">“{item.quote}”</blockquote>
                   <div className="mt-5 flex items-center gap-3">
-                    <span className={`size-10 rounded-full bg-gradient-to-br ${item.color}`} aria-hidden />
+                    {item.photo ? (
+                      <Image
+                        src={item.photo}
+                        alt=""
+                        width={40}
+                        height={40}
+                        className="size-10 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className="size-10 rounded-full bg-sand" aria-hidden />
+                    )}
                     <span>
                       <span className="block text-[15px] font-medium">{item.name}</span>
                       <span className="block text-[13px] text-muted">{item.role}</span>

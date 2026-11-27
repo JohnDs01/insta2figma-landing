@@ -21,17 +21,33 @@ export const brandPosts = [
   "/posts/brand/08.webp",
 ] as const;
 
+export const extraPosts = [
+  "/posts/extra/04.webp",
+  "/posts/extra/05.webp",
+  "/posts/extra/06.webp",
+] as const;
+
 export const ctaPosts = [
   personalPosts[0],
+  extraPosts[0],
   brandPosts[1],
   personalPosts[3],
+  extraPosts[1],
   brandPosts[2],
   personalPosts[5],
+  extraPosts[2],
   brandPosts[4],
   personalPosts[7],
   brandPosts[5],
   personalPosts[2],
   brandPosts[7],
+  personalPosts[1],
+  brandPosts[0],
+  personalPosts[4],
+  brandPosts[3],
+  personalPosts[6],
+  brandPosts[6],
+  personalPosts[8],
 ] as const;
 
 export const features = [
@@ -171,43 +187,43 @@ export const testimonials = [
   {
     quote:
       "I mocked up a client feed in under a minute. No more screenshots, no more cropping.",
-    name: "Name Surname",
+    name: "Vycki Santos",
     role: "Social media designer",
-    color: "from-[#f3a17a] to-[#d84b78]",
+    photo: "/avatars/vycki.webp",
   },
   {
     quote:
       "Real images make the pitch feel finished. Clients understand the grid right away.",
-    name: "Name Surname",
+    name: "Marcus Dutra",
     role: "Agency art director",
-    color: "from-[#7aa2ff] to-[#6a4de0]",
+    photo: "/avatars/marcus.webp",
   },
   {
     quote:
       "Ignore Reels is the setting I did not know I needed. Clean photo grids every time.",
-    name: "Name Surname",
+    name: "@turzinxdx",
     role: "Brand designer",
-    color: "from-[#7ddec8] to-[#2f9d8a]",
+    photo: "",
   },
   {
     quote:
       "Carousels come in slide by slide, so I can review every frame inside Figma.",
-    name: "Name Surname",
+    name: "Benito Xavier",
     role: "Content creator",
-    color: "from-[#ffb15a] to-[#ef6a2c]",
+    photo: "/avatars/benito.webp",
   },
   {
     quote:
       "We plan the next nine posts right next to the current feed. Approvals got faster.",
-    name: "Name Surname",
+    name: "João Vitor Dutra",
     role: "Creative studio lead",
-    color: "from-[#d7a0ff] to-[#7a4ad4]",
+    photo: "/avatars/joao.webp",
   },
   {
     quote: "Paste the @, pick the posts, hit import. It just works.",
-    name: "Name Surname",
+    name: "Manu Alentejo",
     role: "Freelance designer",
-    color: "from-[#8fd6ff] to-[#2f8f9a]",
+    photo: "/avatars/manu.webp",
   },
 ] as const;
 

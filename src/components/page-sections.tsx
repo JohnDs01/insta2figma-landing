@@ -143,8 +143,8 @@ export function Pricing() {
 
 export function GetStarted() {
   return (
-    <section className="px-6 py-16 md:px-12 md:py-20">
-      <div className="mx-auto max-w-[1344px]">
+    <section className="overflow-hidden py-16 md:py-20">
+      <div className="mx-auto max-w-[1344px] px-6 md:px-12">
         <p className="font-mono text-[12px] tracking-[0.04em]">[09] GET STARTED</p>
         <h2 className="mt-4 max-w-[14ch] text-[48px] leading-[0.95] font-medium tracking-[-0.05em] sm:text-[72px] lg:text-[84px]">
           Your next feed starts in Figma.
@@ -158,12 +158,21 @@ export function GetStarted() {
             INSTALL ON FIGMA →
           </a>
         </div>
-        <ul className="mt-8 flex gap-3 overflow-x-auto pb-2">
-          {ctaPosts.map((src, index) => (
-            <li key={`${src}-${index}`} className="relative size-[104px] shrink-0 overflow-hidden rounded-2xl sm:size-[122px]">
-              <Image src={src} alt="" fill sizes="122px" className="object-cover" />
-            </li>
-          ))}
+      </div>
+      <div className="feed-pass-mask relative mt-12 py-4">
+        <ul className="feed-pass flex w-max gap-3">
+          {[0, 1].map((copy) =>
+            ctaPosts.map((src, index) => (
+              <li
+                key={`${src}-${copy}-${index}`}
+                className={`feed-tilt-${["a", "b", "c"][index % 3]} relative size-[104px] shrink-0 overflow-hidden rounded-[14px] sm:size-[122px] ${
+                  copy === 1 ? "feed-pass-clone" : ""
+                }`}
+              >
+                <Image src={src} alt="" fill sizes="122px" className="object-cover" />
+              </li>
+            )),
+          )}
         </ul>
       </div>
     </section>
@@ -196,7 +205,14 @@ export function Footer() {
         </div>
         <div className="lg:px-7 lg:py-6">
           <p className="font-mono text-[12px] tracking-[0.08em] text-ink/50">POWERED BY</p>
-          <p className="mt-3 text-[28px] font-medium tracking-[-0.03em]">Mainnet</p>
+          <Image
+            src="/brand/mainnet.png"
+            alt="Mainnet"
+            width={372}
+            height={103}
+            className="mt-3 h-9 w-auto"
+            style={{ width: "auto", height: "2.25rem" }}
+          />
         </div>
       </div>
       <div className="mx-auto flex max-w-[1344px] flex-col gap-3 border-t border-[#e4e2da] py-4 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between">

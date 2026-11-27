@@ -47,3 +47,59 @@ body {
 .plugin-ui {
   font-family: var(--font-inter), sans-serif;
 }
+
+.feed-pass-mask {
+  mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+
+.feed-pass {
+  animation: feed-pass 46s linear infinite;
+}
+
+.feed-pass:hover {
+  animation-play-state: paused;
+}
+
+.feed-tilt-a {
+  transform: translateY(10px) rotate(-3deg);
+}
+
+.feed-tilt-b {
+  transform: translateY(-8px) rotate(2.5deg);
+}
+
+.feed-tilt-c {
+  transform: translateY(2px) rotate(-1deg);
+}
+
+@keyframes feed-pass {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-pass {
+    animation: none;
+    width: min(1344px, calc(100% - 48px));
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .feed-pass > li,
+  .feed-pass-clone {
+    transform: none;
+  }
+
+  .feed-pass-clone {
+    display: none;
+  }
+
+  .feed-pass-mask {
+    mask-image: none;
+  }
+}
