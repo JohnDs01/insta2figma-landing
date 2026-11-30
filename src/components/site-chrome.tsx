@@ -1,14 +1,38 @@
 import Image from "next/image";
 import { SiteNav } from "@/components/site-nav";
 
+const ticker = [
+  "INSTA2FIGMA ®",
+  "FIGMA PLUGIN",
+  "BY MAINNET DESIGN",
+  "BRING ANY FEED INTO FIGMA. GET THE PLUGIN.",
+  "INSTAGRAM → FIGMA",
+] as const;
+
+function TickerSequence({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul className={`flex shrink-0 items-center ${hidden ? "meta-ticker-clone" : ""}`} aria-hidden={hidden || undefined}>
+      {ticker.map((item) => {
+        const hook = item.startsWith("BRING");
+        return (
+          <li key={item} className="flex items-center">
+            <span className={`whitespace-nowrap px-8 ${hook ? "text-coral" : ""}`}>{item}</span>
+            <span className="text-ink/30" aria-hidden="true">
+              ·
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function MetaBar() {
   return (
-    <div className="bg-sand">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-1 px-6 py-2 font-mono text-[10px] tracking-[0.08em] sm:grid-cols-4 sm:text-[11px] md:px-12">
-        <span>INSTA2FIGMA ®</span>
-        <span className="sm:text-center">FIGMA PLUGIN</span>
-        <span className="sm:text-center">BY MAINNET DESIGN</span>
-        <span className="text-right">INSTAGRAM → FIGMA</span>
+    <div className="meta-ticker-mask overflow-hidden bg-sand" aria-label="Insta2Figma highlights">
+      <div className="meta-ticker flex w-max py-2 font-mono text-[10px] tracking-[0.08em] sm:text-[11px]">
+        <TickerSequence />
+        <TickerSequence hidden />
       </div>
     </div>
   );

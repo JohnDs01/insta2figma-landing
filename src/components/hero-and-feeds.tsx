@@ -93,6 +93,8 @@ export function RealFeeds() {
   );
 }
 
+const photoStamps = ["REAL", "NO CROP", "IN FIGMA", "AS POSTED", "DROP IN", "NO SHOT"] as const;
+
 function FeedCard({
   title,
   meta,
@@ -110,16 +112,19 @@ function FeedCard({
         <h3 className="text-[22px] font-medium tracking-[-0.03em]">{title}</h3>
         <p className="pt-2 font-mono text-[11px] tracking-[0.06em] text-ink/70">{meta}</p>
       </div>
-      <div className="grid grid-cols-3 gap-1.5">
+      <div className="feed-grid grid grid-cols-3 gap-1.5">
         {images.map((src, index) => (
-          <div key={src} className="relative aspect-[198/256] overflow-hidden rounded-2xl">
-            <Image
-              src={src}
-              alt={`${title} post ${index + 1}`}
-              fill
-              sizes="(max-width: 1024px) 30vw, 200px"
-              className="object-cover"
-            />
+          <div key={src} className="feed-photo relative aspect-[198/256]">
+            <div className="absolute inset-0 overflow-hidden rounded-2xl">
+              <Image
+                src={src}
+                alt={`${title} post ${index + 1}`}
+                fill
+                sizes="(max-width: 1024px) 30vw, 200px"
+                className="feed-photo-img object-cover"
+              />
+            </div>
+            <span className="feed-photo-stamp">{photoStamps[index % photoStamps.length]}</span>
           </div>
         ))}
         {empty ? <div className="aspect-[198/256] rounded-2xl bg-[#f3f1ea]" /> : null}
