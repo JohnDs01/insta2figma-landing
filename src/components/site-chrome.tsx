@@ -1,5 +1,10 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { SiteNav } from "@/components/site-nav";
+
+type HeaderTone = "clear" | "gray" | "night";
 
 const ticker = [
   "INSTA2FIGMA ®",
@@ -27,9 +32,9 @@ function TickerSequence({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-export function MetaBar() {
+function MetaBar() {
   return (
-    <div className="meta-ticker-mask overflow-hidden bg-sand" aria-label="Insta2Figma highlights">
+    <div className="meta-ticker-mask overflow-hidden" aria-label="Insta2Figma highlights">
       <div className="meta-ticker flex w-max py-2 font-mono text-[10px] tracking-[0.08em] sm:text-[11px]">
         <TickerSequence />
         <TickerSequence hidden />
@@ -38,30 +43,126 @@ export function MetaBar() {
   );
 }
 
-export function Header() {
+function Header({ condensed }: { condensed: boolean }) {
   return (
-    <header className="border-b border-line bg-cream">
-      <div className="relative mx-auto flex max-w-[1440px] flex-col gap-3 px-6 py-4 md:px-12 lg:h-[82px] lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-2.5">
-            <Image src="/brand/logo.webp" alt="" width={30} height={30} priority />
-            <span className="text-[18px] font-semibold tracking-[-0.02em]">Insta2Figma</span>
-          </a>
-          <a
-            href="#"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-5 font-mono text-[12px] tracking-[0.04em] text-white lg:hidden"
-          >
-            GET THE PLUGIN →
-          </a>
-        </div>
+    <header>
+      <div className={`site-chrome-bar${condensed ? " backdrop-blur-[22px] backdrop-saturate-150" : ""}`}>
+        <a href="#top" className="site-chrome-brand">
+          <Image
+            src="/brand/logo.webp"
+            alt=""
+            width={30}
+            height={30}
+            priority
+            className="site-chrome-logo"
+          />
+          <span className="site-chrome-wordmark">Insta2Figma</span>
+        </a>
         <SiteNav />
-        <a
-          href="#"
-          className="hidden min-h-12 items-center justify-center rounded-xl bg-ink px-6 font-mono text-[13px] tracking-[0.04em] text-white lg:inline-flex"
-        >
-          GET THE PLUGIN →
+        <a href="#" className="site-chrome-cta">
+          <span className="site-chrome-cta-full" aria-hidden={condensed || undefined}>
+            GET THE PLUGIN →
+          </span>
+          <span className="site-chrome-cta-short" aria-hidden={condensed ? undefined : true}>
+            GET
+          </span>
         </a>
       </div>
     </header>
+  );
+}
+
+export function SiteChrome() {
+  const chromeRef = useRef<HTMLDivElement>(null);
+  const spacerRef = useRef<HTMLDivElement>(null);
+  const condensedNow = useRef(false);
+  const [condensed, setCondensed] = useState(false);
+  const [tone, setTone] = useState<HeaderTone>("clear");
+
+  useLayoutEffect(() => {
+    const chrome = chromeRef.current;
+    const spacer = spacerRef.current;
+    if (!chrome || !spacer) return;
+    const apply = () => {
+      if (condensedNow.current) return;
+      spacer.style.height = `${chrome.offsetHeight}px`;
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(chrome);
+    window.addEventListener("resize", apply);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", apply);
+    };
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    const toneNow = { current: "clear" as HeaderTone };
+    const sentinel = document.createElement("div");
+    sentinel.className = "site-chrome-sentinel";
+    sentinel.setAttribute("aria-hidden", "true");
+    document.body.prepend(sentinel);
+
+    const syncCondensed = () => {
+      const nextCondensed = sentinel.getBoundingClientRect().top < 0;
+      if (nextCondensed === condensedNow.current) return;
+      condensedNow.current = nextCondensed;
+      setCondensed(nextCondensed);
+    };
+
+    const update = () => {
+      frame = 0;
+      syncCondensed();
+      const chrome = chromeRef.current;
+      if (!chrome) return;
+      const probe = chrome.getBoundingClientRect().bottom + 2;
+      const nodes = document.querySelectorAll<HTMLElement>("[data-header-tone]");
+      let nextTone: HeaderTone = "clear";
+      for (const node of nodes) {
+        const box = node.getBoundingClientRect();
+        if (box.top <= probe && box.bottom > probe) {
+          const value = node.dataset.headerTone;
+          nextTone = value === "gray" || value === "night" ? value : "clear";
+          break;
+        }
+      }
+      if (nextTone !== toneNow.current) {
+        toneNow.current = nextTone;
+        setTone(nextTone);
+      }
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      sentinel.remove();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <>
+      <div ref={spacerRef} className="site-chrome-spacer" aria-hidden="true" />
+      <div
+        ref={chromeRef}
+        data-tone={tone}
+        className={`site-chrome${condensed ? " is-condensed" : " backdrop-blur-[22px] backdrop-saturate-150"}`}
+      >
+        <div className="site-chrome-ticker">
+          <MetaBar />
+        </div>
+        <Header condensed={condensed} />
+      </div>
+    </>
   );
 }

@@ -89,7 +89,7 @@ export function HowItWorks() {
   }
 
   return (
-    <section id="how-it-works" ref={sectionRef} className="scroll-mt-6 px-6 py-16 md:px-12 md:py-24">
+    <section id="how-it-works" data-header-tone="gray" ref={sectionRef} className="scroll-mt-6 px-6 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1344px]">
         <div className="grid items-end gap-4 border-b border-[#e4e2da] pb-6 md:grid-cols-[280px_1fr] md:gap-10">
           <p className="font-mono text-[12px] tracking-[0.04em]">[03] HOW IT WORKS</p>

@@ -3,7 +3,7 @@ import { PluginWindow } from "@/components/plugin-window";
 
 export function Hero() {
   return (
-    <section className="px-6 py-12 md:px-12 md:py-16">
+    <section data-header-tone="clear" className="px-6 py-12 md:px-12 md:py-16">
       <div className="mx-auto grid max-w-[1344px] items-center gap-10 lg:grid-cols-[minmax(0,660px)_minmax(0,1fr)] lg:gap-10">
         <div className="max-w-[660px]">
           <p className="font-mono text-[12px] font-medium tracking-[0.04em]">
@@ -46,7 +46,7 @@ export function Hero() {
 export function StepsBand() {
   const steps = ["01 PASTE A PROFILE", "02 PICK YOUR POSTS", "03 IMPORT THE FEED"];
   return (
-    <div className="bg-sand">
+    <div data-header-tone="clear" className="bg-sand">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-3 px-6 py-4 md:px-12">
         {steps.map((step, index) => (
           <div key={step} className="flex items-center gap-3">
@@ -63,7 +63,7 @@ export function StepsBand() {
 
 export function RealFeeds() {
   return (
-    <section className="px-6 py-16 md:px-12 md:py-24">
+    <section data-header-tone="gray" className="px-6 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1344px]">
         <div className="grid items-end gap-4 border-b border-[#e4e2da] pb-6 md:grid-cols-[280px_1fr] md:gap-10">
           <p className="font-mono text-[12px] tracking-[0.04em]">[02] REAL FEEDS</p>

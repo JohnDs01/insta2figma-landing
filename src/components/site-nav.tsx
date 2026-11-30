@@ -30,8 +30,8 @@ export function SiteNav() {
   }, []);
 
   return (
-    <nav aria-label="Page" className="lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-      <ul className="flex w-max max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-white p-1">
+    <nav aria-label="Page" className="min-w-0">
+      <ul className="site-nav-list flex w-max max-w-full gap-1 overflow-x-auto">
         {links.map((link) => {
           const current = active === link.id;
           return (
@@ -39,7 +39,7 @@ export function SiteNav() {
               <a
                 href={link.href}
                 aria-current={current ? "true" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-lg px-4 font-mono text-[12px] tracking-[0.04em] ${
+                className={`site-nav-link inline-flex items-center rounded-lg font-mono tracking-[0.04em] ${
                   current ? "bg-sand text-ink" : "text-ink"
                 }`}
               >
