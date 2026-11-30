@@ -19,9 +19,6 @@ export function Testimonials() {
             No more screenshotting feeds.
           </h2>
         </div>
-        <p className="mt-8 inline-flex rounded-md border border-dashed border-[#e08a45] px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] text-[#d06a2a]">
-          SAMPLE QUOTES · REPLACE WITH REAL USER REVIEWS BEFORE LAUNCH
-        </p>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {columns.map((column, columnIndex) => (
             <ul key={columnIndex} className={`flex flex-col gap-4 ${columnIndex === 1 ? "lg:pt-10" : ""}`}>
