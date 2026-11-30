@@ -216,11 +216,18 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto flex max-w-[1344px] flex-col gap-3 border-t border-[#e4e2da] py-4 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between">
-        <p className="max-w-[820px]">
-          Insta2Figma is not affiliated with Instagram. It uses the internet to fetch public posts
-          and download images; you are responsible for your use in compliance with rights and
-          Instagram&apos;s terms of use.
-        </p>
+        <div className="max-w-[820px] space-y-2">
+          <p>
+            Insta2Figma is an independent plugin by Mainnet Design. It is not affiliated with,
+            endorsed by, or partnered with Instagram or any other social network. Names and marks
+            belong to their owners.
+          </p>
+          <p>
+            Privacy: the plugin only imports public profiles you ask for. Private accounts stay
+            private. Images land in your Figma file, and you are responsible for using them in line
+            with image rights and each platform&apos;s terms.
+          </p>
+        </div>
         <p className="shrink-0 font-mono text-[12px] tracking-[0.06em] text-ink">© 2026 MAINNET DESIGN</p>
       </div>
     </footer>

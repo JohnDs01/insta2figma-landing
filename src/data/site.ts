@@ -155,8 +155,9 @@ export const plans = [
 export const faqs = [
   {
     code: "Q.01",
-    question: "Is Insta2Figma affiliated with Instagram?",
-    answer: "No. Insta2Figma is an independent plugin by Mainnet Design.",
+    question: "Is Insta2Figma partnered with Instagram or other social networks?",
+    answer:
+      "No. Insta2Figma is an independent plugin by Mainnet Design. It is not affiliated with, endorsed by, or partnered with Instagram or any other social network.",
   },
   {
     code: "Q.02",
@@ -179,7 +180,13 @@ export const faqs = [
     code: "Q.05",
     question: "Who is responsible for the images?",
     answer:
-      "You are. Insta2Figma fetches public posts and downloads images; you are responsible for use that complies with image rights and Instagram's terms.",
+      "You are. Insta2Figma fetches public posts and downloads images; you are responsible for use that complies with image rights and each platform's terms.",
+  },
+  {
+    code: "Q.06",
+    question: "What about privacy?",
+    answer:
+      "Insta2Figma only imports public profiles you ask for. Private accounts stay private. The images land in your Figma file, and you decide how they are used.",
   },
 ] as const;
 

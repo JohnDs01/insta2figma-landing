@@ -244,9 +244,9 @@ export function PluginWindow({
               </p>
             </div>
             <p className="mt-1 text-center text-[7px] leading-[1.35] text-[#3a3a3a]">
-              Insta2Figma is not affiliated with Instagram. It uses the internet to fetch public
-              posts and download images; you are responsible for your use in compliance with rights
-              and Instagram&apos;s terms of use.
+              Independent plugin. Not affiliated or partnered with Instagram or any other social
+              network. Public profiles only; you are responsible for rights and each
+              platform&apos;s terms.
             </p>
           </div>
         </div>
