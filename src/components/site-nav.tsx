@@ -84,6 +84,18 @@ export function SiteNav({ condensed = false }: { condensed?: boolean }) {
     const measure = () => {
       const current = list.querySelector<HTMLElement>('[aria-current="true"]');
       if (!current) return;
+      const visibleStart = list.scrollLeft;
+      const visibleEnd = visibleStart + list.clientWidth;
+      const linkStart = current.offsetLeft;
+      const linkEnd = linkStart + current.offsetWidth;
+      if (
+        current.offsetWidth <= list.clientWidth &&
+        (linkStart < visibleStart - 1 || linkEnd > visibleEnd + 1)
+      ) {
+        list.scrollTo({
+          left: Math.max(0, linkStart - (list.clientWidth - current.offsetWidth) / 2),
+        });
+      }
       setGlass({
         x: current.offsetLeft,
         y: current.offsetTop,
@@ -115,7 +127,7 @@ export function SiteNav({ condensed = false }: { condensed?: boolean }) {
 
   return (
     <nav aria-label="Page" className="min-w-0">
-      <ul ref={listRef} className="site-nav-list relative flex w-max max-w-full gap-1 overflow-x-auto">
+      <ul ref={listRef} className="site-nav-list relative flex max-w-full gap-1 overflow-x-auto">
         {condensed && glass ? (
           <span
             className={`site-nav-glass${glassReady ? " is-ready" : ""}`}
