@@ -4,7 +4,8 @@ import { PluginWindow } from "@/components/plugin-window";
 export function Hero() {
   return (
     <section data-header-tone="clear" className="px-6 py-12 md:px-12 md:py-16">
-      <div className="mx-auto grid max-w-[1344px] items-center gap-10 lg:grid-cols-[minmax(0,660px)_minmax(0,1fr)] lg:gap-10">
+      <div className="@container mx-auto max-w-[1344px]">
+        <div className="grid items-center gap-10 @min-[1180px]:grid-cols-[minmax(0,660px)_minmax(520px,1fr)]">
         <div className="max-w-[660px]">
           <p className="font-mono text-[12px] font-medium tracking-[0.04em]">
             [01] FIGMA PLUGIN BY MAINNET DESIGN
@@ -37,6 +38,7 @@ export function Hero() {
             <span>FIG. 01 / THE PLUGIN INSIDE FIGMA</span>
             <span>9 POSTS</span>
           </div>
+        </div>
         </div>
       </div>
     </section>

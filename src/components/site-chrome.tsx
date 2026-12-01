@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import { SiteNav } from "@/components/site-nav";
 
@@ -84,8 +85,10 @@ export function SiteChrome() {
     const spacer = spacerRef.current;
     if (!chrome || !spacer) return;
     const apply = () => {
+      const height = chrome.offsetHeight;
+      document.documentElement.style.setProperty("--site-chrome-height", `${height}px`);
       if (condensedNow.current) return;
-      spacer.style.height = `${chrome.offsetHeight}px`;
+      spacer.style.height = `${height}px`;
     };
     apply();
     const observer = new ResizeObserver(apply);
@@ -100,6 +103,8 @@ export function SiteChrome() {
   useEffect(() => {
     let frame = 0;
     const toneNow = { current: "clear" as HeaderTone };
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const compactQuery = window.matchMedia("(max-width: 425px)");
     const sentinel = document.createElement("div");
     sentinel.className = "site-chrome-sentinel";
     sentinel.setAttribute("aria-hidden", "true");
@@ -112,10 +117,22 @@ export function SiteChrome() {
       chrome.style.opacity = "1";
     };
     const syncCondensed = () => {
+      const chrome = chromeRef.current;
+      if (mobileQuery.matches && !compactQuery.matches) {
+        if (fadeTimer !== 0) {
+          window.clearTimeout(fadeTimer);
+          fadeTimer = 0;
+        }
+        if (condensedNow.current) {
+          condensedNow.current = false;
+          setCondensed(false);
+        }
+        if (chrome) chrome.style.opacity = "1";
+        return;
+      }
       const nextCondensed = sentinel.getBoundingClientRect().top < 0;
       if (nextCondensed === condensedNow.current) return;
       condensedNow.current = nextCondensed;
-      const chrome = chromeRef.current;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!chrome || reduce) {
         setCondensed(nextCondensed);
@@ -126,8 +143,10 @@ export function SiteChrome() {
       chrome.style.opacity = "0";
       fadeTimer = window.setTimeout(() => {
         fadeTimer = 0;
-        setCondensed(condensedNow.current);
-        requestAnimationFrame(() => requestAnimationFrame(reveal));
+        flushSync(() => {
+          setCondensed(condensedNow.current);
+        });
+        window.setTimeout(reveal, 32);
       }, 120);
     };
 
@@ -161,10 +180,14 @@ export function SiteChrome() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    mobileQuery.addEventListener("change", onScroll);
+    compactQuery.addEventListener("change", onScroll);
     return () => {
       sentinel.remove();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      mobileQuery.removeEventListener("change", onScroll);
+      compactQuery.removeEventListener("change", onScroll);
       if (frame) cancelAnimationFrame(frame);
       window.clearTimeout(fadeTimer);
     };

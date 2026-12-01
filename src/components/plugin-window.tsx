@@ -16,6 +16,7 @@ type PluginWindowProps = {
   favoriteTyped?: string;
   favoriteAdded?: boolean;
   rowHot?: boolean;
+  demo?: boolean;
 };
 
 function Mark({ src, size = 12, className }: { src: string; size?: number; className?: string }) {
@@ -45,6 +46,7 @@ export function PluginWindow({
   favoriteTyped = "",
   favoriteAdded = false,
   rowHot = false,
+  demo = false,
 }: PluginWindowProps) {
   const cells = Array.from({ length: 9 }, (_, index) => images[index] ?? null);
 
@@ -80,7 +82,13 @@ export function PluginWindow({
           />
         </div>
         <div className="min-w-0 flex-1 px-3 pt-3 pb-2">
-          <div className="flex items-center justify-between gap-3">
+          <div
+            className={
+              demo
+                ? "flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between"
+                : "flex items-center justify-between gap-3"
+            }
+          >
             <div className="flex min-w-0 items-center gap-2">
               <Image
                 src="/brand/logo.webp"
@@ -102,7 +110,7 @@ export function PluginWindow({
                   height={28}
                   className="size-7 rounded-full"
                 />
-                <span className="text-[11px]">@mainnet.design</span>
+                <span className="text-[11px] whitespace-nowrap">@mainnet.design</span>
               </div>
             ) : (
               <p className="max-w-[140px] text-right text-[11px] leading-snug">{profileText}</p>

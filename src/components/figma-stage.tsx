@@ -41,12 +41,12 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
 
   return (
     <div
-      className={`plugin-ui relative h-full min-h-[460px] overflow-hidden rounded-[22px] border border-white/70 bg-[#ececee] shadow-[0_16px_40px_rgba(26,26,13,0.08)] ${
+      className={`plugin-ui relative overflow-hidden rounded-[22px] border border-white/70 bg-[#ececee] shadow-[0_16px_40px_rgba(26,26,13,0.08)] md:h-full md:min-h-[460px] ${
         dim ? "opacity-80" : ""
       }`}
     >
-      <div className="absolute inset-3 grid grid-cols-[148px_minmax(0,1fr)_132px] gap-2 rounded-2xl bg-[#f4f4f5] p-2 sm:grid-cols-[168px_minmax(0,1fr)_150px]">
-        <aside className="flex flex-col rounded-xl bg-white p-2.5 text-[10px] text-[#1a1a1a]">
+      <div className="grid grid-cols-1 gap-2 rounded-2xl bg-[#f4f4f5] p-2 md:absolute md:inset-3 md:grid-cols-[168px_minmax(0,1fr)_150px]">
+        <aside className="hidden flex-col rounded-xl bg-white p-2.5 text-[10px] text-[#1a1a1a] md:flex">
           <div className="flex items-center gap-1.5">
             <Image src="/brand/logo.webp" alt="" width={16} height={16} className="size-4 rounded" />
             <div>
@@ -81,9 +81,9 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
           ) : null}
         </aside>
 
-        <div className="relative flex h-full min-w-0 flex-col rounded-xl bg-[#e7e7ea]">
-          <p className="px-3 pt-2 text-[10px] text-[#6b6b6b]">@mainnet.design · Feed</p>
-          <div className="relative mx-auto mt-8" style={{ width: gridW, height: gridH }}>
+        <div className="relative flex min-w-0 flex-col rounded-xl bg-[#e7e7ea] px-2 pt-2 pb-3 md:h-full md:px-0 md:pb-0">
+          <p className="px-1 pt-1 text-[10px] text-[#6b6b6b] md:px-3 md:pt-2">@mainnet.design · Feed</p>
+          <div className="relative mx-auto mt-4 md:mt-8" style={{ width: gridW, height: gridH }}>
             {Array.from({ length: CELLS }, (_, index) => {
               const src = brandPosts[index];
               const rest = cellPosition(index);
@@ -179,7 +179,7 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
             </p>
           ) : null}
 
-          <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-xl bg-white px-2 py-1.5 text-[10px] shadow-sm">
+          <div className="mx-auto mt-3 flex w-max items-center gap-2 rounded-xl bg-white px-2 py-1.5 text-[10px] shadow-sm md:absolute md:bottom-2 md:left-1/2 md:mt-0 md:-translate-x-1/2">
             <span className="grid size-5 place-items-center rounded bg-[#0d99ff] text-white">↖</span>
             <span>#</span>
             <span>□</span>
@@ -189,7 +189,7 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
           </div>
         </div>
 
-        <aside className="rounded-xl bg-white p-2.5 text-[10px] text-[#1a1a1a]">
+        <aside className="hidden rounded-xl bg-white p-2.5 text-[10px] text-[#1a1a1a] md:block">
           <div className="flex items-center justify-between">
             <div className="flex gap-1">
               {["#ff5a8a", "#3ddc84", "#7aa2ff"].map((color) => (
