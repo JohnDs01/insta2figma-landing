@@ -46,7 +46,7 @@ function MetaBar() {
 function Header({ condensed }: { condensed: boolean }) {
   return (
     <header>
-      <div className={`site-chrome-bar${condensed ? " backdrop-blur-[22px] backdrop-saturate-150" : ""}`}>
+      <div className="site-chrome-bar">
         <a href="#top" className="site-chrome-brand">
           <Image
             src="/brand/logo.webp"
@@ -58,7 +58,7 @@ function Header({ condensed }: { condensed: boolean }) {
           />
           <span className="site-chrome-wordmark">Insta2Figma</span>
         </a>
-        <SiteNav />
+        <SiteNav condensed={condensed} />
         <a href="#" className="site-chrome-cta">
           <span className="site-chrome-cta-full" aria-hidden={condensed || undefined}>
             GET THE PLUGIN →
@@ -105,11 +105,30 @@ export function SiteChrome() {
     sentinel.setAttribute("aria-hidden", "true");
     document.body.prepend(sentinel);
 
+    let fadeTimer = 0;
+    const reveal = () => {
+      const chrome = chromeRef.current;
+      if (!chrome) return;
+      chrome.style.opacity = "1";
+    };
     const syncCondensed = () => {
       const nextCondensed = sentinel.getBoundingClientRect().top < 0;
       if (nextCondensed === condensedNow.current) return;
       condensedNow.current = nextCondensed;
-      setCondensed(nextCondensed);
+      const chrome = chromeRef.current;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!chrome || reduce) {
+        setCondensed(nextCondensed);
+        if (chrome) chrome.style.opacity = "1";
+        return;
+      }
+      if (fadeTimer !== 0) return;
+      chrome.style.opacity = "0";
+      fadeTimer = window.setTimeout(() => {
+        fadeTimer = 0;
+        setCondensed(condensedNow.current);
+        requestAnimationFrame(() => requestAnimationFrame(reveal));
+      }, 120);
     };
 
     const update = () => {
@@ -147,6 +166,7 @@ export function SiteChrome() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
+      window.clearTimeout(fadeTimer);
     };
   }, []);
 
