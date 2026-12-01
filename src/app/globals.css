@@ -625,6 +625,55 @@ body {
   }
 }
 
+@media (max-width: 320px) {
+  .site-chrome:not(.is-condensed) .site-chrome-bar {
+    column-gap: 0.35rem;
+    padding-inline: 0.75rem;
+  }
+
+  .site-chrome:not(.is-condensed) .site-chrome-brand {
+    min-width: max-content;
+  }
+
+  .site-chrome:not(.is-condensed) .site-chrome-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .site-chrome:not(.is-condensed) .site-chrome-wordmark {
+    max-width: none;
+    margin-left: 0.3rem;
+    overflow: visible;
+    font-size: 13px;
+  }
+
+  .site-chrome:not(.is-condensed) .site-chrome-cta {
+    min-height: 2.15rem;
+    padding-inline: 0.55rem;
+    font-size: 10px;
+  }
+
+  .site-chrome:not(.is-condensed) .site-nav-link {
+    padding-inline: 0.28rem;
+    font-size: 10px;
+  }
+
+  .site-chrome.is-condensed .site-nav-link {
+    padding-inline: 0.22rem;
+    font-size: 9px;
+  }
+
+  .site-chrome.is-condensed .site-chrome-cta {
+    padding-inline: 0.45rem;
+    font-size: 9px;
+  }
+
+  .site-chrome.is-condensed .site-chrome-logo {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 .site-nav-glass {
   position: absolute;
   top: 0;
