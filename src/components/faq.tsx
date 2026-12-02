@@ -12,7 +12,7 @@ export function Faq() {
 
   return (
     <section id="faq" data-header-tone="gray" className="scroll-mt-6 border-t border-[#e4e2da] px-6 py-16 md:px-12 md:py-20">
-      <div className="mx-auto grid max-w-[1344px] gap-10 lg:grid-cols-[440px_minmax(0,1fr)] lg:items-start lg:gap-16">
+      <div className="mx-auto grid site-frame max-w-[1344px] gap-10 lg:grid-cols-[440px_minmax(0,1fr)] lg:items-start lg:gap-16">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

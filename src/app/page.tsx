@@ -1,7 +1,8 @@
 import { Faq } from "@/components/faq";
 import { HowItWorks } from "@/components/how-it-works";
 import { Hero, RealFeeds, StepsBand } from "@/components/hero-and-feeds";
-import { Features, Footer, GetStarted, Pricing, WhoItsFor } from "@/components/page-sections";
+import { Features, Footer, GetStarted, WhoItsFor } from "@/components/page-sections";
+import { Pricing } from "@/components/pricing";
 import { SiteChrome } from "@/components/site-chrome";
 import { Testimonials } from "@/components/testimonials";
 

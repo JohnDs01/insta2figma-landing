@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { PluginWindow } from "@/components/plugin-window";
+
+export { StepsBand } from "@/components/steps-band";
 
 export function Hero() {
   return (
     <section data-header-tone="clear" className="px-6 py-12 md:px-12 md:py-16">
-      <div className="@container mx-auto max-w-[1344px]">
-        <div className="grid items-center gap-10 @min-[1180px]:grid-cols-[minmax(0,660px)_minmax(520px,1fr)]">
+      <div className="@container mx-auto site-frame max-w-[1344px]">
+        <div className="site-hero grid items-center gap-10 @min-[1180px]:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
         <div className="max-w-[660px]">
           <p className="font-mono text-[12px] font-medium tracking-[0.04em]">
             [01] FIGMA PLUGIN BY MAINNET DESIGN
@@ -32,41 +33,30 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="rounded-3xl bg-sand px-4 pt-8 pb-4 sm:px-7">
-          <PluginWindow filled={9} ignoreReels carousels={false} />
-          <div className="mt-3.5 flex items-center justify-between font-mono text-[11px] tracking-[0.06em] text-ink/80">
+        <figure className="min-w-0">
+          <Image
+            src="/plugin/home-figma.webp"
+            alt="Insta2Figma plugin inside Figma with the @figma profile loaded and 15 posts selected"
+            width={2048}
+            height={1974}
+            priority
+            className="h-auto w-full rounded-2xl shadow-[0_18px_40px_rgba(26,26,13,0.12)]"
+          />
+          <figcaption className="mt-3.5 flex items-center justify-between font-mono text-[11px] tracking-[0.06em] text-ink/80">
             <span>FIG. 01 / THE PLUGIN INSIDE FIGMA</span>
-            <span>9 POSTS</span>
-          </div>
-        </div>
+            <span>@FIGMA · 15 POSTS</span>
+          </figcaption>
+        </figure>
         </div>
       </div>
     </section>
   );
 }
 
-export function StepsBand() {
-  const steps = ["01 PASTE A PROFILE", "02 PICK YOUR POSTS", "03 IMPORT THE FEED"];
-  return (
-    <div data-header-tone="clear" className="bg-sand">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-3 px-6 py-4 md:px-12">
-        {steps.map((step, index) => (
-          <div key={step} className="flex items-center gap-3">
-            <span className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-mono text-[12px] tracking-[0.04em]">
-              {step}
-            </span>
-            {index < steps.length - 1 ? <span aria-hidden="true">→</span> : null}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function RealFeeds() {
   return (
     <section data-header-tone="gray" className="px-6 py-16 md:px-12 md:py-24">
-      <div className="mx-auto max-w-[1344px]">
+      <div className="mx-auto site-frame max-w-[1344px]">
         <div className="grid items-end gap-4 border-b border-[#e4e2da] pb-6 md:grid-cols-[280px_1fr] md:gap-10">
           <p className="font-mono text-[12px] tracking-[0.04em]">[02] REAL FEEDS</p>
           <h2 className="text-[32px] font-medium leading-[1.05] tracking-[-0.04em] md:text-[48px]">
@@ -75,19 +65,18 @@ export function RealFeeds() {
         </div>
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
           <FeedCard
-            title="Personal profile"
-            meta="9 POSTS · CHRONOLOGICAL"
+            title="Figma"
+            meta="@FIGMA · 9 POSTS"
             images={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(
-              (n) => `/posts/personal/${String(n).padStart(2, "0")}.webp`,
+              (n) => `/posts/figma/${String(n).padStart(2, "0")}.webp`,
             )}
           />
           <FeedCard
-            title="Brand profile"
-            meta="8 POSTS · CHRONOLOGICAL"
-            images={[1, 2, 3, 4, 5, 6, 7, 8].map(
-              (n) => `/posts/brand/${String(n).padStart(2, "0")}.webp`,
+            title="Framer"
+            meta="@FRAMER · 9 POSTS"
+            images={[1, 2, 3, 4, 5, 6, 7, 8, 9].map(
+              (n) => `/posts/framer/${String(n).padStart(2, "0")}.webp`,
             )}
-            empty
           />
         </div>
       </div>

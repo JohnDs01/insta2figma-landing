@@ -14,7 +14,7 @@ export function Testimonials() {
 
   return (
     <section data-header-tone="gray" className="px-6 py-16 md:px-12 md:py-24">
-      <div className="mx-auto max-w-[1344px]">
+      <div className="mx-auto site-frame max-w-[1344px]">
         <div className="grid items-end gap-4 border-b border-[#e4e2da] pb-6 md:grid-cols-[280px_1fr] md:gap-10">
           <p className="font-mono text-[12px] tracking-[0.04em]">[06] LOVED BY DESIGNERS</p>
           <h2 className="text-[32px] font-medium leading-[1.05] tracking-[-0.04em] md:text-[48px]">

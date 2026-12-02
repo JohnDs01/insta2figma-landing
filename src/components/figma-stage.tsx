@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { brandPosts } from "@/data/site";
+import { figmaPosts } from "@/data/site";
 import type { DemoScene } from "@/data/demo";
 
 const TILE = 62;
@@ -13,7 +13,7 @@ const CELLS = 9;
 const gridW = COLS * TILE + (COLS - 1) * GAP;
 const gridH = 3 * TILE + 2 * GAP;
 
-const slides = [0, 1, 2, 3, 4].map((index) => brandPosts[index]);
+const slides = [0, 1, 2, 3, 4].map((index) => figmaPosts[index]);
 
 function cellPosition(index: number) {
   const col = index % COLS;
@@ -62,9 +62,9 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
           <p className="mt-1">Page 1</p>
           <p className="mt-3 text-[9px] tracking-wide text-[#8a8a8a]">LAYERS</p>
           <p className={`mt-1 rounded px-1 py-0.5 ${showCarousel ? "" : "bg-[#e8f3ff]"}`}>
-            # @mainnet.design · Feed
+            # @figma · Feed
           </p>
-          {brandPosts.map((_, index) => (
+          {figmaPosts.map((_, index) => (
             <p key={index} className="mt-0.5 px-1 text-[#3a3a3a]">
               ☐ Post {index + 1}
             </p>
@@ -82,10 +82,10 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
         </aside>
 
         <div className="relative flex min-w-0 flex-col rounded-xl bg-[#e7e7ea] px-2 pt-2 pb-3 md:h-full md:px-0 md:pb-0">
-          <p className="px-1 pt-1 text-[10px] text-[#6b6b6b] md:px-3 md:pt-2">@mainnet.design · Feed</p>
+          <p className="px-1 pt-1 text-[10px] text-[#6b6b6b] md:px-3 md:pt-2">@figma · Feed</p>
           <div className="relative mx-auto mt-4 md:mt-8" style={{ width: gridW, height: gridH }}>
             {Array.from({ length: CELLS }, (_, index) => {
-              const src = brandPosts[index];
+              const src = figmaPosts[index];
               const rest = cellPosition(index);
               const from = src
                 ? flightFrom(index)
@@ -169,7 +169,7 @@ export function FigmaStage({ scene }: { scene: DemoScene }) {
 
           {scene === "selected" ? (
             <p className="mx-auto mt-2 flex w-max items-center gap-1.5 rounded-full bg-[#1c1c1c] px-3 py-1.5 text-[10px] text-white">
-              <span className="size-1.5 rounded-full bg-[#3ddc84]" />8 posts imported from @mainnet.design
+              <span className="size-1.5 rounded-full bg-[#3ddc84]" />9 posts imported from @figma
             </p>
           ) : null}
           {showCarousel ? (

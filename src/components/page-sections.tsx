@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { audiences, ctaPosts, features, plans } from "@/data/site";
+import { audiences, ctaPosts, features } from "@/data/site";
 
 const featureIcons: Record<string, string> = {
   image:
@@ -14,7 +14,7 @@ const featureIcons: Record<string, string> = {
 export function Features() {
   return (
     <section id="features" data-header-tone="gray" className="scroll-mt-6 px-6 py-16 md:px-12 md:py-20">
-      <div className="mx-auto max-w-[1344px]">
+      <div className="mx-auto site-frame max-w-[1344px]">
         <div className="grid items-end gap-4 border-b border-[#e4e2da] pb-6 md:grid-cols-[280px_1fr] md:gap-10">
           <p className="font-mono text-[12px] tracking-[0.04em]">[04] FEATURES</p>
           <h2 className="text-[32px] font-medium leading-[1.05] tracking-[-0.04em] md:text-[48px]">
@@ -51,7 +51,7 @@ export function Features() {
 export function WhoItsFor() {
   return (
     <section data-header-tone="night" className="bg-night px-6 py-16 text-white md:px-12 md:py-24">
-      <div className="mx-auto max-w-[1344px]">
+      <div className="mx-auto site-frame max-w-[1344px]">
         <div className="grid items-end gap-4 border-b border-white/15 pb-6 md:grid-cols-[280px_1fr] md:gap-10">
           <p className="font-mono text-[12px] tracking-[0.04em] text-white/80">[05] WHO IT&apos;S FOR</p>
           <h2 className="text-[32px] font-medium leading-[1.05] tracking-[-0.04em] md:text-[48px]">
@@ -79,74 +79,12 @@ export function WhoItsFor() {
   );
 }
 
-export function Pricing() {
-  return (
-    <section id="pricing" data-header-tone="gray" className="scroll-mt-6 px-6 py-16 md:px-12 md:py-24">
-      <div className="mx-auto max-w-[1344px]">
-        <div className="grid items-end gap-4 border-b border-[#e4e2da] pb-6 md:grid-cols-[280px_1fr] md:gap-10">
-          <p className="font-mono text-[12px] tracking-[0.04em]">[07] PRICING</p>
-          <h2 className="text-[32px] font-medium leading-[1.05] tracking-[-0.04em] md:text-[48px]">
-            Simple plans for every workflow.
-          </h2>
-        </div>
-        <ul className="mt-10 grid items-stretch gap-4 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <li
-              key={plan.name}
-              className={`flex flex-col rounded-[28px] border p-8 sm:p-9 ${
-                plan.featured ? "border-ink bg-ink text-white" : "border-[#e7e4dc] bg-white"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <p className="font-mono text-[13px] tracking-[0.08em]">{plan.name}</p>
-                {plan.featured ? (
-                  <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.08em]">
-                    MOST POPULAR
-                  </span>
-                ) : null}
-              </div>
-              <p className={`mt-3 text-[15px] ${plan.featured ? "text-white/70" : "text-muted"}`}>
-                {plan.audience}
-              </p>
-              <p className="mt-6 flex items-end gap-2">
-                <span className="text-[72px] leading-none font-medium tracking-[-0.05em]">{plan.price}</span>
-                <span className={`mb-2 font-mono text-[12px] tracking-[0.06em] ${plan.featured ? "text-white/60" : "text-ink/50"}`}>
-                  /MONTH
-                </span>
-              </p>
-              <ul className={`mt-6 space-y-3 border-t pt-6 text-[15px] ${plan.featured ? "border-white/15" : "border-[#eceae4]"}`}>
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <span aria-hidden="true">✓</span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#"
-                className={`mt-8 inline-flex min-h-12 items-center justify-center rounded-xl font-mono text-[13px] tracking-[0.04em] ${
-                  plan.featured ? "bg-white text-ink" : "bg-ink text-white"
-                }`}
-              >
-                {plan.cta}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 font-mono text-[12px] tracking-[0.06em] text-ink/60">
-          PRICES IN USD. CANCEL ANYTIME.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export function GetStarted() {
   return (
     <section data-header-tone="gray" className="overflow-hidden py-16 md:py-20">
-      <div className="mx-auto max-w-[1344px] px-6 md:px-12">
+      <div className="mx-auto site-frame max-w-[1344px] px-6 md:px-12">
         <p className="font-mono text-[12px] tracking-[0.04em]">[09] GET STARTED</p>
-        <h2 className="mt-4 max-w-[14ch] text-[48px] leading-[0.95] font-medium tracking-[-0.05em] sm:text-[72px] lg:text-[84px]">
+        <h2 className="site-display mt-4 max-w-[14ch] text-[48px] leading-[0.95] font-medium tracking-[-0.05em] sm:text-[72px] lg:text-[84px]">
           Your next feed starts in Figma.
         </h2>
         <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -182,7 +120,7 @@ export function GetStarted() {
 export function Footer() {
   return (
     <footer data-header-tone="gray" className="border-t border-[#e4e2da] px-6 md:px-12">
-      <div className="mx-auto grid max-w-[1344px] gap-8 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+      <div className="mx-auto grid site-frame max-w-[1344px] gap-8 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
         <div className="flex items-center gap-2 lg:border-r lg:border-[#e4e2da] lg:py-6">
           <Image src="/brand/logo.webp" alt="" width={26} height={26} />
           <span className="text-[18px] font-semibold tracking-[-0.02em]">Insta2Figma</span>
@@ -215,7 +153,7 @@ export function Footer() {
           />
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1344px] flex-col gap-3 border-t border-[#e4e2da] py-4 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between">
+      <div className="mx-auto flex site-frame max-w-[1344px] flex-col gap-3 border-t border-[#e4e2da] py-4 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-[820px] space-y-2">
           <p>
             Insta2Figma is an independent plugin by Mainnet Design. It is not affiliated with,
