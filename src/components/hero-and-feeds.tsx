@@ -1,7 +1,5 @@
 import Image from "next/image";
 
-export { StepsBand } from "@/components/steps-band";
-
 export function Hero() {
   return (
     <section data-header-tone="clear" className="px-6 py-12 md:px-12 md:py-16">

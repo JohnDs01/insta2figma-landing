@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const links = [
   { href: "#features", id: "features", label: "FEATURES" },
@@ -51,9 +52,12 @@ export function SiteNav({ condensed = false }: { condensed?: boolean }) {
   const [glass, setGlass] = useState<GlassBox | null>(null);
   const [glassReady, setGlassReady] = useState(false);
   const [refractionMap, setRefractionMap] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
 
   useEffect(() => {
     setRefractionMap(lensMap());
+    setPortalReady(true);
   }, []);
 
   useEffect(() => {
@@ -72,6 +76,30 @@ export function SiteNav({ condensed = false }: { condensed?: boolean }) {
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => {
+      if (media.matches) setMenuOpen(false);
+    };
+    closeOnDesktop();
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   useLayoutEffect(() => {
     const list = listRef.current;
@@ -125,50 +153,115 @@ export function SiteNav({ condensed = false }: { condensed?: boolean }) {
     };
   }, [active, condensed]);
 
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
   return (
-    <nav aria-label="Page" className="min-w-0">
-      <ul ref={listRef} className="site-nav-list relative flex max-w-full gap-1 overflow-x-auto">
-        {condensed && glass ? (
-          <span
-            className={`site-nav-glass${glassReady ? " is-ready" : ""}`}
-            style={{
-              width: glass.width,
-              height: glass.height,
-              transform: `translate3d(${glass.x}px, ${glass.y}px, 0)`,
-            }}
-            aria-hidden="true"
-          >
-            <span className="site-nav-glass-lens" />
+    <>
+      <nav aria-label="Page" className="site-nav-desktop min-w-0">
+        <ul ref={listRef} className="site-nav-list relative flex max-w-full gap-1 overflow-x-auto">
+          {condensed && glass ? (
             <span
-              className={`site-nav-glass-rim${refractionMap ? " has-refraction" : ""}`}
-              style={refractionMap ? { clipPath: "inset(0px round 9999px)" } : undefined}
-            />
-            <span className="site-nav-glass-highlight" />
-          </span>
-        ) : null}
-        {refractionMap ? (
-          <svg className="site-nav-glass-filter" aria-hidden="true" focusable="false">
-            <filter id="liquid-refraction" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
-              <feImage result="map" preserveAspectRatio="none" href={refractionMap} />
-              <feDisplacementMap in="SourceGraphic" in2="map" scale="7" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" />
-            </filter>
-          </svg>
-        ) : null}
-        {links.map((link) => {
-          const current = active === link.id;
-          return (
-            <li key={link.id}>
-              <a
-                href={link.href}
-                aria-current={current ? "true" : undefined}
-                className="site-nav-link inline-flex items-center font-mono tracking-[0.04em] text-ink"
-              >
-                {link.label}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+              className={`site-nav-glass${glassReady ? " is-ready" : ""}`}
+              style={{
+                width: glass.width,
+                height: glass.height,
+                transform: `translate3d(${glass.x}px, ${glass.y}px, 0)`,
+              }}
+              aria-hidden="true"
+            >
+              <span className="site-nav-glass-lens" />
+              <span
+                className={`site-nav-glass-rim${refractionMap ? " has-refraction" : ""}`}
+                style={refractionMap ? { clipPath: "inset(0px round 9999px)" } : undefined}
+              />
+              <span className="site-nav-glass-highlight" />
+            </span>
+          ) : null}
+          {refractionMap ? (
+            <svg className="site-nav-glass-filter" aria-hidden="true" focusable="false">
+              <filter id="liquid-refraction" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+                <feImage result="map" preserveAspectRatio="none" href={refractionMap} />
+                <feDisplacementMap in="SourceGraphic" in2="map" scale="7" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" />
+              </filter>
+            </svg>
+          ) : null}
+          {links.map((link) => {
+            const current = active === link.id;
+            return (
+              <li key={link.id}>
+                <a
+                  href={link.href}
+                  aria-current={current ? "true" : undefined}
+                  className="site-nav-link inline-flex items-center font-mono tracking-[0.04em] text-ink"
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        className="site-menu-toggle"
+        aria-expanded={menuOpen}
+        aria-controls="site-mobile-menu"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? <CloseIcon /> : "Menu"}
+      </button>
+
+      {portalReady
+        ? createPortal(
+            <div
+              id="site-mobile-menu"
+              className={`site-mobile-menu${menuOpen ? " is-open" : ""}`}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              aria-hidden={menuOpen ? undefined : true}
+              inert={menuOpen ? undefined : true}
+            >
+              <nav className="site-mobile-menu-nav" aria-label="Mobile">
+                <ul className="site-mobile-menu-list">
+                  {links.map((link) => {
+                    const current = active === link.id;
+                    return (
+                      <li key={link.id}>
+                        <a
+                          href={link.href}
+                          aria-current={current ? "true" : undefined}
+                          className="site-mobile-menu-link"
+                          onClick={closeMenu}
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+              <div className="site-mobile-menu-actions">
+                <a href="#" className="site-mobile-menu-cta" onClick={closeMenu}>
+                  GET THE PLUGIN →
+                </a>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
+    </>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
+      <path d="M3.2 3.2 12.8 12.8M12.8 3.2 3.2 12.8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
   );
 }

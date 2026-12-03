@@ -1,6 +1,6 @@
 import { Faq } from "@/components/faq";
 import { HowItWorks } from "@/components/how-it-works";
-import { Hero, RealFeeds, StepsBand } from "@/components/hero-and-feeds";
+import { Hero, RealFeeds } from "@/components/hero-and-feeds";
 import { Features, Footer, GetStarted, WhoItsFor } from "@/components/page-sections";
 import { Pricing } from "@/components/pricing";
 import { SiteChrome } from "@/components/site-chrome";
@@ -12,7 +12,6 @@ export default function HomePage() {
       <SiteChrome />
       <main>
         <Hero />
-        <StepsBand />
         <RealFeeds />
         <HowItWorks />
         <Features />
