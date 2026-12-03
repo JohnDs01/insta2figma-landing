@@ -88,6 +88,7 @@ export function SiteNav({ condensed = false }: { condensed?: boolean }) {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", menuOpen);
     if (!menuOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -96,6 +97,7 @@ export function SiteNav({ condensed = false }: { condensed?: boolean }) {
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      document.documentElement.classList.remove("menu-open");
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };

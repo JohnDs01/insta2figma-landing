@@ -686,17 +686,15 @@ body {
 
 .site-mobile-menu {
   position: fixed;
-  top: var(--site-chrome-height, 4.5rem);
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   z-index: 45;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
-  background: rgba(250, 249, 244, 0.96);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  backdrop-filter: blur(22px) saturate(1.4);
+  padding:
+    calc(var(--site-chrome-height, 4.5rem) + 0.75rem)
+    1.5rem
+    calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--cream);
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, -8px, 0);
@@ -709,6 +707,29 @@ body {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0);
+}
+
+html.menu-open .site-chrome {
+  z-index: 50;
+}
+
+html.menu-open .site-chrome.is-condensed,
+html.menu-open .site-chrome.is-condensed[data-tone="gray"],
+html.menu-open .site-chrome.is-condensed[data-tone="night"] {
+  background: var(--cream);
+  pointer-events: none;
+}
+
+html.menu-open .site-chrome.is-condensed .site-chrome-bar {
+  width: calc(100% - 1.5rem);
+  max-width: calc(100% - 1.5rem);
+  pointer-events: auto;
+  background: var(--cream);
+  box-shadow: none;
+}
+
+html.menu-open .site-chrome.is-condensed .site-chrome-bar::before {
+  opacity: 0;
 }
 
 .site-mobile-menu-nav {
@@ -742,7 +763,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin-top: 2.25rem;
   padding-top: 0;
   border-top: none;
 }
